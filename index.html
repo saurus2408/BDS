@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gamuda Central Park · Tháp Brighton</title>
+  <meta name="description" content="Thông tin dự án Gamuda Central Park - Tháp Brighton: Tổng quan, Vị trí, Mặt bằng căn hộ, Tiện ích, Tiêu chuẩn bàn giao và Tiến độ xây dựng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CP</div>
+        <div class="brand-text">
+          <h1 id="site-title">Gamuda Central Park</h1>
+          <p id="site-subtitle">Tháp Brighton · Yên Sở, Hà Nội</p>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <label for="search-input" class="sr-only">Tìm kiếm thông tin</label>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Tìm thông tin, mã căn, tiện ích..."
+            autocomplete="off"
+          />
+          <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Xóa tìm kiếm" hidden>
+            &times;
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Horizontal Category Bar -->
+  <nav class="mobile-category-nav" aria-label="Danh mục thông tin">
+    <div class="mobile-category-scroll" id="mobile-category-list"></div>
+  </nav>
+
+  <!-- Main Layout -->
+  <main class="container main-layout">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Danh mục thông tin">
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <h2>Danh mục thông tin</h2>
+        </div>
+        <div class="category-list" id="desktop-category-list" role="tablist" aria-orientation="vertical"></div>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <section class="content-area" aria-live="polite">
+      <!-- Active Category Header -->
+      <div class="category-hero" id="category-hero">
+        <div class="category-hero-top">
+          <div>
+            <h2 id="active-category-title"></h2>
+            <p id="active-category-desc"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Status (only visible when searching) -->
+      <div class="search-status" id="search-status" hidden>
+        <p id="search-status-text"></p>
+        <button type="button" id="reset-search-btn" class="btn-link">Quay lại danh mục</button>
+      </div>
+
+      <!-- Cards Container -->
+      <div class="lessons-list" id="lessons-container"></div>
+
+      <!-- Category Navigation Footer -->
+      <nav class="category-pager" id="category-pager" aria-label="Chuyển đổi danh mục">
+        <button type="button" id="prev-category-btn" class="pager-btn">
+          <span class="pager-dir">&larr; Mục trước</span>
+          <strong id="prev-category-name"></strong>
+        </button>
+        <button type="button" id="next-category-btn" class="pager-btn pager-btn-next">
+          <span class="pager-dir">Mục tiếp theo &rarr;</span>
+          <strong id="next-category-name"></strong>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Gamuda Central Park · Thông tin & hình ảnh mang tính chất tham khảo, thông số chính thức căn cứ theo Hợp đồng mua bán.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="back-to-top-btn" class="back-to-top" aria-label="Quay lại đầu trang" hidden>
+    &uarr;
+  </button>
+
+  <!-- Image Lightbox Modal -->
+  <div id="image-modal" class="image-modal" role="dialog" aria-modal="true" aria-labelledby="modal-caption" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Đóng hình ảnh">&times;</button>
+      <img id="modal-img" src="" alt="" />
+      <p id="modal-caption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
