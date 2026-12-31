@@ -33,8 +33,18 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -268,10 +278,14 @@ body {
 /* Main Layout */
 .main-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   padding-top: 20px;
   padding-bottom: 48px;
+}
+
+.content-area {
+  min-width: 0;
 }
 
 /* Desktop Sidebar (hidden on mobile) */
@@ -387,6 +401,7 @@ body {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  min-width: 0;
   transition: box-shadow 0.2s ease;
 }
 
@@ -579,9 +594,15 @@ body {
 /* Images Gallery inside Card */
 .lesson-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: 1fr;
   gap: 14px;
   margin-bottom: 18px;
+}
+
+@media (min-width: 540px) {
+  .lesson-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
 }
 
 .gallery-item {
